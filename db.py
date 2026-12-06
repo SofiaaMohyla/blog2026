@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import datetime
 
 conn = None
 cursor = None
@@ -39,11 +40,17 @@ def create_tables():
     create table if not exists posts (
     post_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
         category_id INTEGER,
+        title TEXT NOT NULL DEFAULT '',
+        source_url TEXT NOT NULL DEFAULT '',
         text TEXT,
         datetime TEXT,
         FOREIGN KEY (category_id) REFERENCES categories (category_id)
     )
     ''')
+    if "title" not in {row["name"] for row in cursor.execute("PRAGMA table_info(posts)")}:
+        cursor.execute("ALTER TABLE posts ADD COLUMN title TEXT NOT NULL DEFAULT ''")
+    if "source_url" not in {row["name"] for row in cursor.execute("PRAGMA table_info(posts)")}:
+        cursor.execute("ALTER TABLE posts ADD COLUMN source_url TEXT NOT NULL DEFAULT ''")
     conn.commit()
     close()
 
@@ -68,14 +75,15 @@ def add_category(name):
     conn.commit()
     close()
 
-def add_post(category_id,text,datetime):
+def add_post(category_id, text, datetime_value=None, *, title=""):
     connect()
-    cursor.execute('''INSERT INTO posts (category_id,text,datetime) 
-                   VALUES (?,?,?)
-                   ''',
-                   (category_id,text,datetime))
+    cursor.execute(
+        "INSERT INTO posts (category_id, title, text, datetime) VALUES (?, ?, ?, ?)",
+        (category_id, title, text, datetime_value or datetime.now().strftime("%Y-%m-%d %H:%M")),
+    )
     conn.commit()
     close()
+
 
 
 def get_categories():

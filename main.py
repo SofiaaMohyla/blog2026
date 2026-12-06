@@ -17,6 +17,8 @@ def about():
 @app.route("/post/category/<category_name>", methods=["POST", "GET"])
 def show_category(category_name):
     category = get_category_by_name(category_name)
+    if category is None:
+        abort(404)
     posts = get_posts(category["category_id"])
     error = None
     if request.method == "POST":
@@ -26,7 +28,7 @@ def show_category(category_name):
         if not title or not text:
             error = "Заповніть заголовок і текст поста."
         else:
-            add_post(category["category_id"], title, text)
+            add_post(category["category_id"], text, title=title)
             return redirect(url_for("show_category", category_name=category_name))
     return render_template("post_category.html",
                            category=category,
@@ -35,8 +37,11 @@ def show_category(category_name):
 @app.route("/post/view/<int:post_id>")
 def post_view(post_id):
     post = get_post(post_id)
+    if post is None:
+        abort(404)
 
     return render_template("post_view.html", post=post)
 
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)

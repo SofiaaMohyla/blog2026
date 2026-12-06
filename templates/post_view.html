@@ -1,13 +1,23 @@
 {% extends "base.html" %}
-
+{% block title %}{{ post['title'] or 'Допис' }} — MyBlog{% endblock %}
 {% block body %}
-<a href="{{ url_for('show_category', category_name=post['category_name']) }}">← Назад до категорії</a>
-<article class="card mt-3">
-    <div class="card-body">
-        <h1>{{ post['title'] }}</h1>
-        <p class="text-muted">Категорія: {{ post['category_name'] }}</p>
-        <div>{{ post['text'] }}</div>
-    </div>
-    <div class="card-footer text-muted">{{ post['datetime'] }}</div>
-</article>
+<div class="container py-4">
+    <a href="{{ url_for('show_category', category_name=post['category_name']) }}">← Назад до категорії</a>
+    <article class="card mt-3">
+        <div class="card-body">
+            <h1>{{ post['title'] or 'Без заголовка' }}</h1>
+            <p class="text-muted">Категорія: {{ post['category_name'] }}</p>
+            {% for paragraph in post['text'].split('\n\n') %}
+            <p>{{ paragraph }}</p>
+            {% endfor %}
+            {% if post['source_url'] %}
+            <p class="mt-4"><a href="{{ post['source_url'] }}" rel="noopener noreferrer">Документація за темою →</a></p>
+            {% endif %}
+        </div>
+        <div class="card-footer text-muted">{{ post['datetime'] }}</div>
+        <form action="{{ url_for('post_delete_func', post_id=post['post_id']) }}" method="post" class="p-3">
+            <button type="submit" class="btn btn-danger">Видалити</button>
+        </form>
+    </article>
+</div>
 {% endblock %}

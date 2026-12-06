@@ -1,31 +1,31 @@
 {% extends "base.html" %}
 {% block body %}
-<h2 class="my-4 ms-3">{{category['category_name']}}</h2>
-<section class="category_content">
-    <div>
+<section class="container py-4">
+    <h1 class="mb-4">{{ category['name']|capitalize }}</h1>
     {% for post in posts %}
-    <div class="card my-4">
-      <div class="card-body">
-        <h5 class="card-title">
-          {{ post['text']|truncate(100, True, '...') }}
-        </h5>
-
-        <a href="/post/view/{{ post['post_id'] }}" class="btn btn-sm btn-outline-primary mt-2">
-        ЧИтати далі →
-    </a>
-      </div>
-      <footer class="card-footer">{{post['datetime']}}</footer>
-    </div>
+    <article class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4 card-title">{{ post['title'] or 'Без заголовка' }}</h2>
+            <p class="card-text">{{ post['text']|truncate(180, True, '…') }}</p>
+            <a href="{{ url_for('post_view', post_id=post['post_id']) }}" class="btn btn-sm btn-outline-primary">Читати далі →</a>
+        </div>
+        <footer class="card-footer">{{ post['datetime'] }}</footer>
+    </article>
+    {% else %}
+    <p>У цій категорії ще немає дописів.</p>
     {% endfor %}
-    </div>
+    <h2 class="h4 mt-5">Новий допис</h2>
+    {% if error %}
+    <p class="alert alert-danger" role="alert">{{ error }}</p>
+    {% endif %}
     <form method="post" class="mb-5">
         <div class="mb-3">
             <label class="form-label" for="title">Заголовок</label>
-            <input class="form-control" id="title" name="title" required>
+            <input class="form-control" id="title" name="title" value="{{ request.form.get('title', '') }}" required>
         </div>
         <div class="mb-3">
             <label class="form-label" for="text">Текст</label>
-            <textarea class="form-control" id="text" name="text" rows="6" required></textarea>
+            <textarea class="form-control" id="text" name="text" rows="6" required>{{ request.form.get('text', '') }}</textarea>
         </div>
         <button class="btn btn-primary" type="submit">Створити пост</button>
     </form>
