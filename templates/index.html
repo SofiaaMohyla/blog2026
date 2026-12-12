@@ -1,5 +1,54 @@
-{% extends "base.html"%}
+{% extends "base.html" %}
+
+{% block title %}Головна — MyBlog{% endblock %}
 
 {% block body %}
-<h2> Це мій блог</h2>
+<div class="container py-5">
+    <section class="p-4 p-md-5 mb-5 bg-light border rounded-3" aria-labelledby="welcome-title">
+        <p class="text-uppercase text-secondary fw-semibold mb-2">Мій особистий блог</p>
+        <h1 id="welcome-title" class="display-5 fw-bold">Вітаю у моєму блозі!</h1>
+        <p class="lead mb-0">
+            Тут я ділюся думками, цікавими знахідками та досвідом із повсякденного життя.
+            Це простір для нових ідей, натхнення й маленьких відкриттів.
+        </p>
+    </section>
+
+    <section class="mb-5" aria-labelledby="topics-title">
+        <h2 id="topics-title" class="mb-4">Про що цей блог</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">Технології та навчання</h3>
+                        <p class="card-text">Нові знання, корисні інструменти та нотатки про те, як розвивати навички крок за кроком.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">Життя та враження</h3>
+                        <p class="card-text">Історії зі звичайних днів, цікаві спостереження та моменти, які хочеться зберегти.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">Ідеї та натхнення</h3>
+                        <p class="card-text">Книги, творчі задуми та запитання, що допомагають поглянути на знайомі речі по-новому.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="p-4 border-start border-primary border-4 bg-light rounded-end" aria-labelledby="about-title">
+        <h2 id="about-title" class="h4">Трохи про цей простір</h2>
+        <p class="mb-0">
+            Цей блог — моя колекція думок і відкриттів. Тут можна зупинитися на хвилину,
+            знайти цікаву ідею та надихнутися спробувати щось нове. Дякую, що завітали!
+        </p>
+    </section>
+</div>
 {% endblock %}
